@@ -82,7 +82,7 @@ const grid=document.getElementById('courseGrid'),search=document.getElementById(
 function renderBranchMap(){
  const host=document.getElementById('workflow3d');if(!host||!window.THREE){host.textContent='Three.js could not load. Check your internet connection.';return;}
  const groups=[['Core','Core Engineering'],['Computing','Computing & AI'],['Emerging','Emerging Technology'],['Science','Science & Other']];
- const canvasW=Math.max(320,Math.floor(host.clientWidth||window.innerWidth-40)),mobile=canvasW<600;
+ const canvasW=Math.max(320,Math.floor(host.clientWidth||window.innerWidth-40)),mobile=canvasW<900;
  const rowH=mobile?48:58,top=mobile?28:42,bottom=mobile?28:42,canvasH=top+courses.length*rowH+bottom;
  const rootX=mobile?8:28,rootW=mobile?65:170,groupX=mobile?91:290,groupW=mobile?94:220,courseX=mobile?207:630,courseW=Math.max(mobile?105:250,canvasW-courseX-(mobile?8:40));
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.setSize(canvasW,canvasH);renderer.setClearColor(0x03070d,1);renderer.domElement.style.width='100%';renderer.domElement.style.height='auto';renderer.domElement.setAttribute('role','img');renderer.domElement.setAttribute('aria-label','Responsive engineering hierarchy diagram, flowing from left to right');host.innerHTML='';host.appendChild(renderer.domElement);
