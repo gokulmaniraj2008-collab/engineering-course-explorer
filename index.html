@@ -19,9 +19,9 @@ footer{background:var(--navy);color:#fff;padding:32px 0}.foot{display:flex;justi
 @media(max-width:850px){.map-groups{grid-template-columns:repeat(2,minmax(0,1fr))}.map-groups:before{display:none}.grid{grid-template-columns:repeat(2,1fr)}.years{grid-template-columns:repeat(2,1fr)}.navlinks{gap:14px}}@media(max-width:600px){.map-groups{grid-template-columns:1fr}.map-group{padding-top:12px}.map-group:before{height:12px}.map-root{font-size:12px}.branch-map{padding:16px}.wrap{width:min(100% - 28px,1160px)}header{height:64px}.navlinks{display:none}.hero{padding:58px 0 48px}.hero h1{letter-spacing:-1.7px}.hero p{font-size:14px}.stats{gap:23px}.section{padding:48px 0}.section-head{display:block}.grid{grid-template-columns:1fr}.course{min-height:190px}.years,.explore-grid,.detail-grid{grid-template-columns:1fr}.callout{align-items:flex-start;flex-direction:column}.foot{align-items:flex-start;flex-direction:column}.modal{padding:23px 18px}}
 
 
-.branch-map{background:#03070d;border:1px solid #202a36;border-radius:12px;padding:20px;color:#eef3fa;box-shadow:0 12px 32px #0002}
+.branch-map{background:transparent;border:0;border-radius:0;padding:0;color:#eef3fa;box-shadow:none}
 .map-title{color:#9ba9bb;letter-spacing:1.3px}
-.workflow3d-scroll{width:100%;overflow:auto;border:1px solid #202a36;border-radius:9px;background:#03070d;scrollbar-color:#344254 #080d14}
+.workflow3d-scroll{width:100%;overflow:auto;border:0;border-radius:0;background:transparent;scrollbar-color:#344254 transparent}
 #workflow3d{width:100%;min-width:0}
 #workflow3d canvas{display:block;width:100%;height:auto;cursor:pointer}
 @media(max-width:850px){#workflow3d{min-width:0}}
@@ -85,7 +85,7 @@ function renderBranchMap(){
  const canvasW=Math.max(320,Math.floor(host.clientWidth||window.innerWidth-40)),mobile=canvasW<900;
  const rowH=mobile?48:58,top=mobile?28:42,bottom=mobile?28:42,canvasH=top+courses.length*rowH+bottom;
  const rootX=mobile?8:28,rootW=mobile?65:170,groupX=mobile?91:290,groupW=mobile?94:220,courseX=mobile?207:630,courseW=Math.max(mobile?105:250,canvasW-courseX-(mobile?8:40));
- const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.setSize(canvasW,canvasH);renderer.setClearColor(0x03070d,1);renderer.domElement.style.width='100%';renderer.domElement.style.height='auto';renderer.domElement.setAttribute('role','img');renderer.domElement.setAttribute('aria-label','Responsive engineering hierarchy diagram, flowing from left to right');host.innerHTML='';host.appendChild(renderer.domElement);
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.setSize(canvasW,canvasH);renderer.setClearColor(0x03070d,0);renderer.domElement.style.width='100%';renderer.domElement.style.height='auto';renderer.domElement.setAttribute('role','img');renderer.domElement.setAttribute('aria-label','Responsive engineering hierarchy diagram, flowing from left to right');host.innerHTML='';host.appendChild(renderer.domElement);
  const scene=new THREE.Scene();const camera=new THREE.OrthographicCamera(0,canvasW,canvasH,0,0.1,100);camera.position.z=10;
  const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2(),clickables=[];
  function box(x,y,w,h,label,kind,index){
